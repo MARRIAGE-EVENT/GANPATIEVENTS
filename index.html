@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ganpati Events Planner – Luxury Wedding Experiences</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d5a3;
+      --gold-dark: #9a7a2e;
+      --maroon: #6b1a1a;
+      --maroon-light: #8b2a2a;
+      --ivory: #fdf8f0;
+      --dark: #1a0a00;
+      --dark2: #2d1a0a;
+      --text: #3a2010;
+      --white: #fff;
+      --shadow: 0 8px 40px rgba(100,50,0,0.18);
+      --shadow2: 0 2px 16px rgba(201,168,76,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--ivory);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ====== SCROLLBAR ====== */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: var(--ivory); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+    /* ====== PAGE SYSTEM ====== */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; animation: fadeInPage 0.6s ease; }
+    @keyframes fadeInPage { from { opacity:0; transform:translateY(18px);} to { opacity:1; transform:translateY(0);} }
+
+    /* ====== NAVBAR ====== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+      background: rgba(26,10,0,0.97);
+      backdrop-filter: blur(12px);
+      padding: 0 3vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      border-bottom: 1.5px solid var(--gold-dark);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.3);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; box-shadow: 0 0 16px rgba(201,168,76,0.5);
+      transition: transform 0.3s;
+    }
+    .logo:hover .logo-icon { transform: rotate(20deg) scale(1.1); }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-text span:first-child {
+      font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--gold);
+      letter-spacing: 2px; font-weight: 700;
+    }
+    .logo-text span:last-child {
+      font-family: 'Cormorant Garamond', serif; font-size: 0.72rem;
+      color: var(--gold-light); letter-spacing: 3px; font-style: italic;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 1.5px;
+      color: var(--gold-light); text-decoration: none; padding: 8px 10px;
+      border-radius: 3px; transition: all 0.25s; cursor: pointer; text-transform: uppercase;
+    }
+    .nav-links a:hover, .nav-links a.active-nav {
+      color: var(--gold); background: rgba(201,168,76,0.1);
+    }
+    .nav-cta {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold)) !important;
+      color: var(--dark) !important; font-weight: 700 !important;
+      padding: 9px 18px !important; border-radius: 30px !important;
+      box-shadow: 0 0 16px rgba(201,168,76,0.35);
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(201,168,76,0.5) !important; }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 5px;
+    }
+    .hamburger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 70px; left: 0; right: 0;
+      background: rgba(26,10,0,0.98); padding: 20px;
+      z-index: 9998; border-bottom: 1px solid var(--gold-dark);
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px;
+      color: var(--gold-light); text-decoration: none; padding: 12px 16px;
+      border-bottom: 1px solid rgba(201,168,76,0.1); cursor: pointer;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    @media(max-width:900px){ .nav-links { display: none; } .hamburger { display: flex; } }
+
+    /* ====== SECTION STYLES ====== */
+    .section-title {
+      font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.5rem);
+      color: var(--maroon); text-align: center; letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+      color: var(--gold-dark); text-align: center; margin-bottom: 40px;
+      letter-spacing: 2px; font-style: italic;
+    }
+    .gold-line {
+      display: block; width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 12px auto 20px;
+    }
+    .section-pad { padding: 90px 5vw 60px; }
+    .pt-nav { padding-top: 70px; }
+
+    /* ============================================================ */
+    /* ====================== HOME PAGE ========================== */
+    /* ============================================================ */
+
+    /* ---- HERO SLIDER ---- */
+    .hero-slider {
+      position: relative; height: 100vh; overflow: hidden;
+    }
+    .slide {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
+      background-size: cover; background-position: center;
+    }
+    .slide.active-slide { opacity: 1; }
+
+    /* Haldi Slide */
+    .slide-haldi {
+      background: linear-gradient(135deg,
+        #fff3c4 0%, #ffe066 25%, #ffb347 50%, #ff8c00 75%, #7a4100 100%);
+    }
+    /* Mehendi Slide */
+    .slide-mehendi {
+      background: linear-gradient(135deg,
+        #d4f5c4 0%, #7ec850 25%, #3a7d1e 50%, #1a4a0a 75%, #0d2a05 100%);
+    }
+    /* Dancing Slide */
+    .slide-dance {
+      background: linear-gradient(135deg,
+        #ffe4f5 0%, #ff99cc 25%, #cc3399 50%, #660033 75%, #1a0011 100%);
+    }
+
+    /* Slide decorative overlays */
+    .slide::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 50%, transparent 30%, rgba(0,0,0,0.55) 100%);
+    }
+    .slide-haldi::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255,200,50,0.6) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255,165,0,0.5) 0%, transparent 40%);
+    }
+    .slide-mehendi::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(circle at 25% 75%, rgba(100,200,80,0.4) 0%, transparent 45%),
+        radial-gradient(circle at 75% 25%, rgba(60,150,30,0.4) 0%, transparent 45%);
+    }
+    .slide-dance::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        radial-gradient(circle at 30% 70%, rgba(220,80,160,0.5) 0%, transparent 40%),
+        radial-gradient(circle at 70% 30%, rgba(180,40,120,0.4) 0%, transparent 40%);
+    }
+    .slide-content {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 20px;
+    }
+    .slide-emoji {
+      font-size: clamp(3rem, 8vw, 7rem);
+      margin-bottom: 16px; animation: bounceIn 1s ease 0.3s both;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.3));
+    }
+    .slide-badge {
+      font-family: 'Cinzel', serif; font-size: 0.75rem;
+      letter-spacing: 5px; text-transform: uppercase;
+      padding: 6px 20px; border: 1px solid rgba(255,255,255,0.6);
+      color: rgba(255,255,255,0.85); margin-bottom: 20px;
+      animation: fadeInUp 0.8s ease 0.5s both; backdrop-filter: blur(6px);
+      border-radius: 30px;
+    }
+    .slide-haldi .slide-badge { border-color: #ffe066; color: #fff3c4; background: rgba(120,80,0,0.3); }
+    .slide-mehendi .slide-badge { border-color: #7ec850; color: #d4f5c4; background: rgba(20,60,10,0.3); }
+    .slide-dance .slide-badge { border-color: #ff99cc; color: #ffe4f5; background: rgba(100,0,50,0.3); }
+    .slide-h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      margin-bottom: 14px; animation: fadeInUp 0.8s ease 0.7s both;
+      letter-spacing: 2px;
+    }
+    .slide-haldi .slide-h1 { color: #fff8dc; text-shadow: 0 4px 20px rgba(100,50,0,0.6); }
+    .slide-mehendi .slide-h1 { color: #f0ffe0; text-shadow: 0 4px 20px rgba(0,50,10,0.6); }
+    .slide-dance .slide-h1 { color: #fff0f8; text-shadow: 0 4px 20px rgba(80,0,40,0.6); }
+    .slide-p {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: rgba(255,255,255,0.9); max-width: 600px; margin-bottom: 30px;
+      animation: fadeInUp 0.8s ease 0.9s both; letter-spacing: 1px; line-height: 1.6;
+    }
+    .slide-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; animation: fadeInUp 0.8s ease 1.1s both; }
+    .btn-gold {
+      font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px;
+      padding: 14px 32px; border-radius: 40px; cursor: pointer;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      color: var(--dark); font-weight: 700; border: none; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+    }
+    .btn-gold:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 30px rgba(201,168,76,0.6); }
+    .btn-outline {
+      font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 2px;
+      padding: 13px 32px; border-radius: 40px; cursor: pointer;
+      background: transparent; color: #fff;
+      border: 2px solid rgba(255,255,255,0.7); transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: #fff; transform: translateY(-3px); }
+    /* Slider controls */
+    .slider-dots {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 10;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s;
+    }
+    .dot.active-dot { background: var(--gold); transform: scale(1.4); }
+    .slider-arrows {
+      position: absolute; bottom: 50%; transform: translateY(50%);
+      width: 100%; display: flex; justify-content: space-between;
+      padding: 0 20px; z-index: 10;
+    }
+    .arrow-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3); color: #fff;
+      font-size: 1.1rem; cursor: pointer; transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .arrow-btn:hover { background: rgba(201,168,76,0.4); border-color: var(--gold); }
+    .slide-progress {
+      position: absolute; bottom: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      animation: slideProgress 3.5s linear infinite;
+      z-index: 10;
+    }
+    @keyframes slideProgress { from { width:0; } to { width:100%; } }
+    @keyframes bounceIn { from { transform: scale(0.3) rotate(-20deg); opacity:0; } to { transform: scale(1) rotate(0); opacity:1; } }
+    @keyframes fadeInUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+    /* ---- MARQUEE ---- */
+    .marquee-wrap {
+      background: linear-gradient(90deg, var(--maroon), var(--maroon-light), var(--maroon));
+      padding: 12px 0; overflow: hidden; position: relative; z-index: 5;
+    }
+    .marquee-track {
+      display: flex; gap: 0; width: max-content;
+      animation: marqueeAnim 28s linear infinite;
+    }
+    .marquee-track span {
+      font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 3px;
+      color: var(--gold-light); padding: 0 30px; white-space: nowrap;
+    }
+    .marquee-track span.divider { color: var(--gold); }
+    @keyframes marqueeAnim { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ---- FEATURES STRIP ---- */
+    .features-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--gold-dark);
+      border-top: 2px solid var(--gold-dark);
+      border-bottom: 2px solid var(--gold-dark);
+    }
+    @media(max-width:700px){ .features-strip { grid-template-columns: repeat(2,1fr); } }
+    .feature-item {
+      background: var(--dark); padding: 28px 20px; text-align: center;
+      transition: background 0.3s; cursor: default;
+    }
+    .feature-item:hover { background: var(--dark2); }
+    .feature-item i { font-size: 1.8rem; color: var(--gold); margin-bottom: 8px; }
+    .feature-item h4 {
+      font-family: 'Cinzel', serif; font-size: 0.78rem; color: var(--gold-light);
+      letter-spacing: 2px; margin-bottom: 4px;
+    }
+    .feature-item p { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+
+    /* ---- EVENTS PREVIEW ---- */
+    .events-preview { background: var(--ivory); }
+    .events-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px; max-width: 1200px; margin: 0 auto;
+    }
+    .event-card {
+      border-radius: 16px; overflow: hidden;
+      box-shadow: var(--shadow); transition: all 0.35s; cursor: pointer;
+      position: relative; group: true;
+    }
+    .event-card:hover { transform: translateY(-8px); box-shadow: 0 16px 50px rgba(100,50,0,0.25); }
+    .event-card-top {
+      height: 220px; display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative; overflow: hidden;
+    }
+    .event-haldi .event-card-top { background: linear-gradient(135deg, #ffe066 0%, #ffb347 60%, #e07000 100%); }
+    .event-mehendi .event-card-top { background: linear-gradient(135deg, #b5e853 0%, #4caf1e 60%, #1b5e07 100%); }
+    .event-dance .event-card-top { background: linear-gradient(135deg, #ff99cc 0%, #e040a0 60%, #7b003b 100%); }
+    .event-food .event-card-top { background: linear-gradient(135deg, #ffe0b2 0%, #ff8a00 60%, #bf360c 100%); }
+    .event-decor .event-card-top { background: linear-gradient(135deg, #e1bee7 0%, #9c27b0 60%, #4a0072 100%); }
+    .event-photography .event-card-top { background: linear-gradient(135deg, #b2dfdb 0%, #009688 60%, #004d40 100%); }
+    .event-card-body { background: #fff; padding: 20px 22px 22px; }
+    .event-card-body h3 {
+      font-family: 'Cinzel', serif; font-size: 1rem; color: var(--maroon);
+      letter-spacing: 1.5px; margin-bottom: 8px;
+    }
+    .event-card-body p { font-size: 0.85rem; color: #555; line-height: 1.6; margin-bottom: 12px; }
+    .event-card-tag {
+      display: inline-block; font-size: 0.68rem; font-family: 'Cinzel', serif;
+      letter-spacing: 2px; padding: 4px 12px; border-radius: 20px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      color: var(--dark); font-weight: 700;
+    }
+    .event-card-top .float-emoji {
+      position: absolute; animation: floatEmoji 3s ease-in-out infinite;
+      opacity: 0.25; font-size: 2.5rem;
+    }
+    .float-emoji:nth-child(2) { top:10%; right:12%; animation-delay:0.5s; }
+    .float-emoji:nth-child(3) { bottom:8%; left:10%; animation-delay:1s; }
+    @keyframes floatEmoji { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+
+    /* ---- STATS ---- */
+    .stats-section {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 50%, var(--maroon) 100%);
+      padding: 60px 5vw; position: relative; overflow: hidden;
+    }
+    .stats-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 20px; max-width: 900px; margin: 0 auto; position: relative; z-index: 1;
+    }
+    @media(max-width:600px){ .stats-grid { grid-template-columns: repeat(2,1fr); } }
+    .stat-item { text-align: center; padding: 20px; }
+    .stat-num {
+      font-family: 'Cinzel', serif; font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900; color: var(--gold);
+      text-shadow: 0 0 20px rgba(201,168,76,0.4);
+    }
+    .stat-label {
+      font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+      color: var(--gold-light); letter-spacing: 2px; margin-top: 4px;
+    }
+
+    /* ---- TESTIMONIALS ---- */
+    .testimonials { background: var(--dark); padding: 80px 5vw; }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto;
+    }
+    .testi-card {
+      background: var(--dark2); border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px; padding: 32px 28px; position: relative;
+      transition: all 0.3s;
+    }
+    .testi-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .testi-card::before {
+      content: '"'; font-family: 'Cinzel', serif; font-size: 5rem;
+      color: var(--gold); opacity: 0.15; position: absolute;
+      top: 10px; left: 20px; line-height: 1;
+    }
+    .testi-text {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;
+      color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px;
+      position: relative; z-index: 1;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-family: 'Cinzel', serif; color: var(--dark); font-weight: 700;
+    }
+    .testi-name { font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold); letter-spacing: 1px; }
+    .testi-place { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+    .testi-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 10px; }
+
+    /* ============================================================ */
+    /* ===================== GALLERY PAGE ======================== */
+    /* ============================================================ */
+    .gallery-hero {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--dark) 100%);
+      padding: 120px 5vw 60px; text-align: center;
+    }
+    .gallery-hero .section-title { color: var(--gold); }
+    .gallery-filters {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 36px;
+    }
+    .filter-btn {
+      font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 2px;
+      padding: 10px 22px; border-radius: 30px; cursor: pointer;
+      border: 1.5px solid var(--gold-dark); color: var(--gold-dark); background: transparent;
+      transition: all 0.3s;
+    }
+    .filter-btn:hover, .filter-btn.active-filter {
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      color: var(--dark); border-color: transparent; font-weight: 700;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px; max-width: 1200px; margin: 0 auto;
+    }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden; position: relative;
+      aspect-ratio: 4/3; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      transition: all 0.35s;
+    }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 8px 30px rgba(0,0,0,0.22); }
+    .gallery-item-inner {
+      width: 100%; height: 100%; display: flex; align-items: center;
+      justify-content: center; font-size: 4.5rem; position: relative;
+    }
+    .gi-haldi { background: linear-gradient(135deg, #ffe066, #ff8c00); }
+    .gi-mehendi { background: linear-gradient(135deg, #b5e853, #1b5e07); }
+    .gi-dance { background: linear-gradient(135deg, #ff99cc, #7b003b); }
+    .gi-food { background: linear-gradient(135deg, #ffe0b2, #bf360c); }
+    .gi-decor { background: linear-gradient(135deg, #e1bee7, #4a0072); }
+    .gallery-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0); transition: 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(0,0,0,0.45); }
+    .gallery-overlay i { color: var(--gold); font-size: 1.8rem; opacity: 0; transition: 0.3s; }
+    .gallery-item:hover .gallery-overlay i { opacity: 1; }
+    .gallery-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.7), transparent);
+      padding: 16px 14px 10px;
+      font-family: 'Cinzel', serif; font-size: 0.72rem; color: var(--gold-light);
+      letter-spacing: 2px; text-transform: uppercase;
+    }
+
+    /* ============================================================ */
+    /* ===================== EVENTS PAGE ========================= */
+    /* ============================================================ */
+    .events-hero {
+      background: linear-gradient(160deg, var(--dark) 0%, #2a1060 50%, var(--maroon) 100%);
+      padding: 120px 5vw 60px; text-align: center;
+    }
+    .events-hero .section-title { color: var(--gold); }
+    .events-list { max-width: 1000px; margin: 0 auto; }
+    .event-detail-card {
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 0; border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow); margin-bottom: 36px;
+      transition: all 0.3s;
+    }
+    @media(max-width:650px){ .event-detail-card { grid-template-columns: 1fr; } }
+    .event-detail-card:hover { transform: translateY(-5px); box-shadow: 0 16px 50px rgba(0,0,0,0.2); }
+    .event-visual {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 30px 20px; font-size: 4.5rem; gap: 10px;
+      min-height: 200px;
+    }
+    .ev-haldi { background: linear-gradient(160deg, #ffe066, #e07000); }
+    .ev-mehendi { background: linear-gradient(160deg, #b5e853, #1b5e07); }
+    .ev-dance { background: linear-gradient(160deg, #ff99cc, #7b003b); }
+    .ev-food { background: linear-gradient(160deg, #ffe0b2, #bf360c); }
+    .ev-decor { background: linear-gradient(160deg, #e1bee7, #4a0072); }
+    .ev-photo { background: linear-gradient(160deg, #b2dfdb, #004d40); }
+    .ev-sangeet { background: linear-gradient(160deg, #fff9c4, #f57f17); }
+    .ev-baraat { background: linear-gradient(160deg, #ffccbc, #bf360c); }
+    .event-visual-title {
+      font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 2px;
+      color: rgba(255,255,255,0.9); text-align: center;
+    }
+    .event-detail-body { background: #fff; padding: 30px 32px; }
+    .event-detail-body h3 {
+      font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--maroon);
+      letter-spacing: 2px; margin-bottom: 10px;
+    }
+    .event-detail-body p { font-size: 0.88rem; color: #555; line-height: 1.8; margin-bottom: 16px; }
+    .event-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .ev-feat {
+      font-size: 0.72rem; font-family: 'Cinzel', serif; letter-spacing: 1px;
+      padding: 5px 14px; background: var(--ivory); border: 1px solid var(--gold-dark);
+      color: var(--gold-dark); border-radius: 20px;
+    }
+    .event-price {
+      font-family: 'Cinzel', serif; font-size: 1rem; color: var(--maroon); font-weight: 700;
+    }
+
+    /* ============================================================ */
+    /* =================== ABOUT US PAGE ========================= */
+    /* ============================================================ */
+    .about-hero {
+      background: linear-gradient(160deg, var(--maroon) 0%, #1a0a1a 50%, var(--dark) 100%);
+      padding: 120px 5vw 80px; text-align: center;
+    }
+    .about-hero .section-title { color: var(--gold); font-size: clamp(2rem, 5vw, 4rem); }
+    .about-story {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+      max-width: 1100px; margin: 0 auto; align-items: center;
+    }
+    @media(max-width:750px){ .about-story { grid-template-columns: 1fr; } }
+    .about-visual {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 20px; aspect-ratio: 1; display: flex;
+      align-items: center; justify-content: center; font-size: 7rem;
+      box-shadow: 0 16px 50px rgba(201,168,76,0.4);
+      position: relative; overflow: hidden;
+    }
+    .about-visual::after {
+      content: ''; position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+    .about-text h2 {
+      font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--maroon); margin-bottom: 16px; letter-spacing: 2px;
+    }
+    .about-text p { font-size: 0.9rem; color: #555; line-height: 1.9; margin-bottom: 16px; }
+    .about-text .highlight {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+      color: var(--gold-dark); font-style: italic; line-height: 1.7;
+      border-left: 3px solid var(--gold); padding-left: 16px; margin: 20px 0;
+    }
+    .team-section { background: var(--dark); padding: 70px 5vw; }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; max-width: 1000px; margin: 0 auto;
+    }
+    .team-card {
+      background: var(--dark2); border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 16px; padding: 32px 20px; text-align: center;
+      transition: all 0.3s;
+    }
+    .team-card:hover { border-color: var(--gold); transform: translateY(-5px); }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      margin: 0 auto 16px; display: flex; align-items: center;
+      justify-content: center; font-size: 2rem;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+    }
+    .team-name { font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--gold); letter-spacing: 1px; margin-bottom: 4px; }
+    .team-role { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 1px; margin-bottom: 12px; }
+    .team-desc { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+
+    /* ============================================================ */
+    /* ===================== CONTACT PAGE ======================== */
+    /* ============================================================ */
+    .contact-hero {
+      background: linear-gradient(160deg, var(--dark) 0%, var(--maroon) 100%);
+      padding: 120px 5vw 60px; text-align: center;
+    }
+    .contact-hero .section-title { color: var(--gold); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px;
+      max-width: 1100px; margin: 0 auto;
+    }
+    @media(max-width:750px){ .contact-layout { grid-template-columns: 1fr; } }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-card {
+      background: var(--dark); border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px; padding: 24px; display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color 0.3s;
+    }
+    .contact-card:hover { border-color: var(--gold); }
+    .contact-icon {
+      width: 50px; height: 50px; min-width: 50px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--dark);
+    }
+    .contact-card-text h4 { font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold); letter-spacing: 1px; margin-bottom: 6px; }
+    .contact-card-text p { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+    .contact-card-text a { color: var(--gold-light); text-decoration: none; }
+    .contact-card-text a:hover { color: var(--gold); }
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25d366; color: #fff; border: none;
+      font-family: 'Cinzel', serif; font-size: 0.8rem; letter-spacing: 1.5px;
+      padding: 14px 28px; border-radius: 40px; cursor: pointer;
+      transition: all 0.3s; text-decoration: none;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.35); margin-top: 8px;
+    }
+    .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(37,211,102,0.5); }
+
+    /* ============================================================ */
+    /* ===================== FORMS PAGES ========================= */
+    /* ============================================================ */
+    .form-hero {
+      background: linear-gradient(160deg, var(--dark2) 0%, var(--maroon) 100%);
+      padding: 120px 5vw 60px; text-align: center;
+    }
+    .form-hero .section-title { color: var(--gold); }
+    .luxury-form {
+      max-width: 750px; margin: 0 auto;
+      background: #fff; border-radius: 24px;
+      box-shadow: 0 16px 60px rgba(0,0,0,0.14);
+      padding: 40px 44px; position: relative; overflow: hidden;
+    }
+    @media(max-width:600px){ .luxury-form { padding: 28px 20px; } }
+    .luxury-form::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    @media(max-width:550px){ .form-row { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-family: 'Cinzel', serif; font-size: 0.72rem;
+      letter-spacing: 1.5px; color: var(--gold-dark); margin-bottom: 8px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid #e8d5a3; border-radius: 10px;
+      font-family: 'Lato', sans-serif; font-size: 0.88rem; color: var(--text);
+      background: var(--ivory); transition: all 0.3s; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .form-submit {
+      width: 100%; padding: 16px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      color: var(--dark); border: none; border-radius: 40px;
+      font-family: 'Cinzel', serif; font-size: 0.9rem; letter-spacing: 2px;
+      font-weight: 700; cursor: pointer; transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35); margin-top: 8px;
+    }
+    .form-submit:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+    .form-submit:active { transform: translateY(-1px); }
+    .form-note {
+      text-align: center; font-size: 0.78rem; color: #888;
+      margin-top: 16px; line-height: 1.6;
+    }
+    .form-note i { color: #25d366; }
+    .form-success {
+      display: none; text-align: center; padding: 30px;
+      background: linear-gradient(135deg, #f0fff0, #e8f5e8);
+      border-radius: 16px; border: 2px solid #4caf50;
+    }
+    .form-success i { font-size: 3rem; color: #4caf50; margin-bottom: 12px; }
+    .form-success h3 { font-family: 'Cinzel', serif; color: var(--maroon); margin-bottom: 8px; }
+    .form-success p { color: #555; font-size: 0.88rem; }
+
+    /* ============================================================ */
+    /* =================== BOOKING PAGE ========================== */
+    /* ============================================================ */
+    .booking-packages {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px; max-width: 1100px; margin: 0 auto 50px;
+    }
+    .pkg-card {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow); transition: all 0.35s;
+      position: relative;
+    }
+    .pkg-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+    .pkg-card.featured { border: 2.5px solid var(--gold); }
+    .pkg-card.featured::before {
+      content: '⭐ MOST POPULAR'; position: absolute; top: 14px; right: -28px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      color: var(--dark); font-family: 'Cinzel', serif; font-size: 0.62rem;
+      letter-spacing: 2px; padding: 5px 42px; transform: rotate(38deg);
+      font-weight: 700;
+    }
+    .pkg-header { padding: 28px 24px; text-align: center; }
+    .pkg-silver .pkg-header { background: linear-gradient(135deg, #c0c0c0, #808080); }
+    .pkg-gold .pkg-header { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); }
+    .pkg-platinum .pkg-header { background: linear-gradient(135deg, #e5e4e2, #a0a0a0, #e5e4e2); }
+    .pkg-emoji { font-size: 2.5rem; margin-bottom: 8px; }
+    .pkg-name { font-family: 'Cinzel', serif; font-size: 1.1rem; letter-spacing: 3px; color: var(--dark); margin-bottom: 4px; }
+    .pkg-tagline { font-size: 0.75rem; color: rgba(0,0,0,0.6); letter-spacing: 1px; }
+    .pkg-body { background: #fff; padding: 24px; }
+    .pkg-price { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--maroon); font-weight: 900; text-align: center; margin-bottom: 18px; }
+    .pkg-price span { font-size: 0.8rem; color: #888; font-weight: 400; }
+    .pkg-list { list-style: none; margin-bottom: 20px; }
+    .pkg-list li { font-size: 0.83rem; color: #444; padding: 6px 0; border-bottom: 1px solid #f5f0e8; display: flex; gap: 8px; align-items: center; }
+    .pkg-list li::before { content: '✦'; color: var(--gold); font-size: 0.7rem; }
+    .pkg-btn { width: 100%; text-align: center; }
+
+    /* ============================================================ */
+    /* =================== RESERVE PAGE ========================== */
+    /* ============================================================ */
+    .seats-visual {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px; max-width: 900px; margin: 0 auto 40px;
+    }
+    .seat-card {
+      background: #fff; border: 2px solid #e8d5a3; border-radius: 14px;
+      padding: 20px 14px; text-align: center; cursor: pointer; transition: all 0.3s;
+      position: relative;
+    }
+    .seat-card:hover, .seat-card.selected {
+      border-color: var(--gold); background: linear-gradient(135deg, var(--ivory), #fff8e1);
+      transform: translateY(-4px); box-shadow: var(--shadow2);
+    }
+    .seat-card.booked { opacity: 0.45; cursor: not-allowed; background: #f5f5f5; border-color: #ddd; }
+    .seat-card.booked:hover { transform: none; box-shadow: none; border-color: #ddd; }
+    .seat-icon { font-size: 2rem; margin-bottom: 8px; }
+    .seat-name { font-family: 'Cinzel', serif; font-size: 0.75rem; color: var(--maroon); letter-spacing: 1px; margin-bottom: 4px; }
+    .seat-count { font-size: 0.72rem; color: #888; }
+    .seat-price { font-family: 'Cinzel', serif; font-size: 0.85rem; color: var(--gold-dark); font-weight: 700; margin-top: 6px; }
+    .seat-status {
+      position: absolute; top: 8px; right: 8px; font-size: 0.6rem;
+      font-family: 'Cinzel', serif; letter-spacing: 1px; padding: 3px 8px; border-radius: 10px;
+    }
+    .status-avail { background: #e8f5e9; color: #2e7d32; }
+    .status-booked { background: #fce4e4; color: #c62828; }
+
+    /* ============================================================ */
+    /* ====================== FOOTER ============================= */
+    /* ============================================================ */
+    footer {
+      background: var(--dark);
+      border-top: 1.5px solid rgba(201,168,76,0.2);
+      padding: 60px 5vw 30px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 36px; margin-bottom: 40px;
+    }
+    @media(max-width:850px){ .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:500px){ .footer-top { grid-template-columns: 1fr; } }
+    .footer-brand { }
+    .footer-logo-text {
+      font-family: 'Cinzel', serif; font-size: 1.2rem;
+      color: var(--gold); letter-spacing: 3px; margin-bottom: 4px;
+    }
+    .footer-logo-sub {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      color: var(--gold-light); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 14px;
+    }
+    .footer-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.8; margin-bottom: 18px; }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-light); font-size: 0.85rem; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .social-btn:hover { background: var(--gold); color: var(--dark); border-color: var(--gold); transform: translateY(-3px); }
+    .footer-col h5 {
+      font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2px;
+      color: var(--gold); margin-bottom: 16px; text-transform: uppercase;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 8px; }
+    .footer-col ul li a {
+      font-size: 0.8rem; color: rgba(255,255,255,0.5);
+      text-decoration: none; transition: color 0.2s; cursor: pointer;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 24px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom span { color: var(--gold); }
+
+    /* ============================================================ */
+    /* =================== CALL TO ACTION ======================== */
+    /* ============================================================ */
+    .cta-section {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--maroon) 50%, var(--dark2) 100%);
+      padding: 100px 5vw; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🌸'; font-size: 20rem; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      opacity: 0.04; pointer-events: none;
+    }
+    .cta-section .section-title { color: var(--gold); font-size: clamp(1.8rem, 4vw, 3.2rem); margin-bottom: 0; }
+    .cta-subtext {
+      font-family: 'Cormorant Garamond', serif; font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--gold-light); max-width: 700px; margin: 16px auto 36px;
+      line-height: 1.7; letter-spacing: 1px;
+    }
+    .cta-btns { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .btn-white {
+      font-family: 'Cinzel', serif; font-size: 0.82rem; letter-spacing: 2px;
+      padding: 15px 36px; border-radius: 40px;
+      background: #fff; color: var(--maroon); border: none;
+      font-weight: 700; cursor: pointer; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+      box-shadow: 0 4px 20px rgba(255,255,255,0.2);
+    }
+    .btn-white:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,255,255,0.3); }
+
+    /* ============================================================ */
+    /* =================== FEEDBACK PAGE ========================= */
+    /* ============================================================ */
+    .rating-stars { display: flex; gap: 10px; justify-content: center; margin: 16px 0 24px; }
+    .star-btn {
+      font-size: 2.2rem; cursor: pointer; color: #ddd; transition: all 0.2s;
+      background: none; border: none;
+    }
+    .star-btn.lit { color: var(--gold); transform: scale(1.1); }
+    .star-btn:hover { transform: scale(1.2); }
+    .rating-label {
+      font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold-dark);
+      text-align: center; letter-spacing: 2px; margin-bottom: 20px; min-height: 20px;
+    }
+
+    /* ============================================================ */
+    /* =================== UTILITIES ============================= */
+    /* ============================================================ */
+    .bg-ivory { background: var(--ivory); }
+    .bg-dark { background: var(--dark); }
+    .text-center { text-align: center; }
+    .mt-20 { margin-top: 20px; }
+    .mb-30 { margin-bottom: 30px; }
+    .toast {
+      position: fixed; bottom: 30px; right: 30px; z-index: 99999;
+      background: var(--dark); border: 1px solid var(--gold);
+      color: var(--gold-light); padding: 16px 24px; border-radius: 12px;
+      font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 1px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+      transform: translateY(80px); opacity: 0; transition: all 0.4s;
+      max-width: 300px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    /* Loading overlay */
+    .loading-overlay {
+      position: fixed; inset: 0; z-index: 99998;
+      background: var(--dark);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.8s, visibility 0.8s;
+    }
+    .loading-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loading-logo { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold); letter-spacing: 4px; margin-bottom: 10px; }
+    .loading-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--gold-light); font-size: 1rem; letter-spacing: 3px; margin-bottom: 30px; }
+    .loading-bar { width: 200px; height: 2px; background: rgba(201,168,76,0.2); border-radius: 2px; overflow: hidden; }
+    .loading-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dark), var(--gold)); animation: loadFill 1.8s ease forwards; }
+    @keyframes loadFill { from { width:0; } to { width:100%; } }
+
+    /* scroll to top */
+    .scroll-top {
+      position: fixed; bottom: 30px; left: 30px; z-index: 9997;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      color: var(--dark); border: none; font-size: 1rem; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.4); display: none;
+      align-items: center; justify-content: center; transition: all 0.3s;
+    }
+    .scroll-top:hover { transform: translateY(-3px) scale(1.1); }
+    .scroll-top.visible { display: flex; }
+
+    /* ornament */
+    .ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin: 16px 0 40px;
+    }
+    .ornament span { font-size: 1.2rem; color: var(--gold); }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; max-width: 120px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ===================== LOADING SCREEN ===================== -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-logo">🪔 GANPATI EVENTS</div>
+  <div class="loading-sub">Luxury Wedding Planners</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<!-- ===================== SCROLL TO TOP ===================== -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- ===================== TOAST NOTIFICATION ===================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">🪔</div>
+    <div class="logo-text">
+      <span>GANPATI EVENTS</span>
+      <span>Luxury Wedding Planner</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home">Home</a></li>
+    <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+    <li><a onclick="showPage('events')" id="nav-events">Events</a></li>
+    <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    <li><a onclick="showPage('feedback')" id="nav-feedback">Feedback</a></li>
+    <li><a onclick="showPage('enquiry')" id="nav-enquiry">Enquiry</a></li>
+    <li><a onclick="showPage('booking')" id="nav-booking">Booking</a></li>
+    <li><a onclick="showPage('reserve')" class="nav-cta" id="nav-reserve">Reserve Seat</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">🏠 Home</a>
+  <a onclick="showPage('gallery');toggleMenu()">📸 Gallery</a>
+  <a onclick="showPage('events');toggleMenu()">🎊 Events</a>
+  <a onclick="showPage('about');toggleMenu()">ℹ️ About Us</a>
+  <a onclick="showPage('contact');toggleMenu()">📞 Contact</a>
+  <a onclick="showPage('feedback');toggleMenu()">💬 Feedback</a>
+  <a onclick="showPage('enquiry');toggleMenu()">📋 Enquiry</a>
+  <a onclick="showPage('booking');toggleMenu()">📅 Book Appointment</a>
+  <a onclick="showPage('reserve');toggleMenu()">💺 Reserve Seat</a>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== HOME PAGE ========================= -->
+<!-- ============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <div class="hero-slider" id="heroSlider">
+    <!-- Slide 1: Haldi -->
+    <div class="slide slide-haldi active-slide">
+      <div class="slide-content">
+        <div class="slide-emoji">🌼</div>
+        <div class="slide-badge">✦ Sacred Ceremony ✦</div>
+        <h1 class="slide-h1">Haldi<br/>Rasam</h1>
+        <p class="slide-p">Immerse in the golden glow of turmeric & blessings. A cherished pre-wedding ritual crafted with love & elegance.</p>
+        <div class="slide-btns">
+          <a class="btn-gold" onclick="showPage('events')">Explore Ceremony</a>
+          <a class="btn-outline" onclick="showPage('booking')">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 2: Mehendi -->
+    <div class="slide slide-mehendi">
+      <div class="slide-content">
+        <div class="slide-emoji">🌿</div>
+        <div class="slide-badge">✦ Artistic Tradition ✦</div>
+        <h1 class="slide-h1">Mehendi<br/>Rasam</h1>
+        <p class="slide-p">Intricate patterns that tell your love story. Master artists weave magic on your hands for eternity.</p>
+        <div class="slide-btns">
+          <a class="btn-gold" onclick="showPage('events')">Explore Ceremony</a>
+          <a class="btn-outline" onclick="showPage('booking')">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <!-- Slide 3: Dancing -->
+    <div class="slide slide-dance">
+      <div class="slide-content">
+        <div class="slide-emoji">💃</div>
+        <div class="slide-badge">✦ Celebration of Joy ✦</div>
+        <h1 class="slide-h1">Sangeet<br/>Night</h1>
+        <p class="slide-p">Dance the night away in spectacular style. World-class performances, dazzling lights & unforgettable beats.</p>
+        <div class="slide-btns">
+          <a class="btn-gold" onclick="showPage('events')">Explore Ceremony</a>
+          <a class="btn-outline" onclick="showPage('booking')">Book Now</a>
+        </div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots">
+      <div class="dot active-dot" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+    <div class="slider-arrows">
+      <button class="arrow-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+      <button class="arrow-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="slide-progress" id="slideProgress"></div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>🌼 Haldi Rasam</span><span class="divider">✦</span>
+      <span>🌿 Mehendi Night</span><span class="divider">✦</span>
+      <span>💃 Sangeet & Dance</span><span class="divider">✦</span>
+      <span>🍽️ Gourmet Catering</span><span class="divider">✦</span>
+      <span>🌸 Floral Decor</span><span class="divider">✦</span>
+      <span>📸 Photography</span><span class="divider">✦</span>
+      <span>🎊 Baraat Celebrations</span><span class="divider">✦</span>
+      <span>💍 Luxury Planning</span><span class="divider">✦</span>
+      <span>🌼 Haldi Rasam</span><span class="divider">✦</span>
+      <span>🌿 Mehendi Night</span><span class="divider">✦</span>
+      <span>💃 Sangeet & Dance</span><span class="divider">✦</span>
+      <span>🍽️ Gourmet Catering</span><span class="divider">✦</span>
+      <span>🌸 Floral Decor</span><span class="divider">✦</span>
+      <span>📸 Photography</span><span class="divider">✦</span>
+      <span>🎊 Baraat Celebrations</span><span class="divider">✦</span>
+      <span>💍 Luxury Planning</span><span class="divider">✦</span>
+    </div>
+  </div>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <i class="fas fa-crown"></i>
+      <h4>Luxury Planning</h4>
+      <p>Premium services</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-heart"></i>
+      <h4>500+ Weddings</h4>
+      <p>Happy memories created</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-star"></i>
+      <h4>5-Star Rated</h4>
+      <p>Client satisfaction</p>
+    </div>
+    <div class="feature-item">
+      <i class="fas fa-phone"></i>
+      <h4>24/7 Support</h4>
+      <p>Always here for you</p>
+    </div>
+  </div>
+
+  <!-- EVENTS PREVIEW -->
+  <section class="section-pad events-preview">
+    <h2 class="section-title">Our Signature Events</h2>
+    <p class="section-sub">~ Crafting Stories That Last Forever ~</p>
+    <span class="gold-line"></span>
+    <div class="events-grid">
+      <div class="event-card event-haldi" onclick="showPage('events')">
+        <div class="event-card-top">
+          <span class="float-emoji">🌼</span><span class="float-emoji">✨</span>🌼
+        </div>
+        <div class="event-card-body">
+          <h3>Haldi Rasam</h3>
+          <p>The golden ceremony adorned with marigolds, turmeric rituals and heartfelt blessings from loved ones.</p>
+          <span class="event-card-tag">Sacred Tradition</span>
+        </div>
+      </div>
+      <div class="event-card event-mehendi" onclick="showPage('events')">
+        <div class="event-card-top">
+          <span class="float-emoji">🌿</span><span class="float-emoji">🌺</span>🌿
+        </div>
+        <div class="event-card-body">
+          <h3>Mehendi Rasam</h3>
+          <p>Exquisite henna designs by master artists, celebrating love through the ancient art of mehendi.</p>
+          <span class="event-card-tag">Artistic Beauty</span>
+        </div>
+      </div>
+      <div class="event-card event-dance" onclick="showPage('events')">
+        <div class="event-card-top">
+          <span class="float-emoji">💃</span><span class="float-emoji">🎵</span>💃
+        </div>
+        <div class="event-card-body">
+          <h3>Sangeet Night</h3>
+          <p>An enchanting evening of music, dance performances, and celebrations that fill the air with joy.</p>
+          <span class="event-card-tag">Dance & Music</span>
+        </div>
+      </div>
+      <div class="event-card event-food" onclick="showPage('events')">
+        <div class="event-card-top">
+          <span class="float-emoji">🍽️</span><span class="float-emoji">✨</span>🍽️
+        </div>
+        <div class="event-card-body">
+          <h3>Gourmet Catering</h3>
+          <p>A culinary journey featuring traditional favourites and fusion delicacies crafted by master chefs.</p>
+          <span class="event-card-tag">Fine Dining</span>
+        </div>
+      </div>
+      <div class="event-card event-decor" onclick="showPage('events')">
+        <div class="event-card-top">
+          <span class="float-emoji">🌸</span><span class="float-emoji">🌺</span>🌸
+        </div>
+        <div class="event-card-body">
+          <h3>Luxury Decor</h3>
+          <p>Breathtaking floral arrangements, draping, lighting and stage design that transforms any venue.</p>
+          <span class="event-card-tag">Elegant Design</span>
+        </div>
+      </div>
+      <div class="event-card event-photography" onclick="showPage('events')">
+        <div class="event-card-top">
+          <span class="float-emoji">📸</span><span class="float-emoji">🎥</span>📸
+        </div>
+        <div class="event-card-body">
+          <h3>Photography & Film</h3>
+          <p>Cinematic memories captured by award-winning photographers and videographers using latest technology.</p>
+          <span class="event-card-tag">Cinematic Art</span>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-20">
+      <a class="btn-gold" onclick="showPage('events')" style="cursor:pointer;">View All Events &nbsp;→</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Weddings Planned</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Expert Team</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">99%</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testimonials">
+    <h2 class="section-title" style="color:var(--gold)">What Our Clients Say</h2>
+    <p class="section-sub" style="color:var(--gold-light)">~ Words From Happy Hearts ~</p>
+    <span class="gold-line"></span>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Ganpati Events made our wedding absolutely magical. Every detail was perfect — from the Haldi decor to the Sangeet night. We couldn't have asked for more!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Riya Sharma</div>
+            <div class="testi-place">Lucknow, UP</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">The Mehendi artist they arranged was incredible. The designs were breathtaking. Their catering team served the best food I've ever had at a wedding!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Agarwal</div>
+            <div class="testi-place">Delhi, NCR</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Professional, punctual, and absolutely creative! Ganpati Events turned our vision into reality. Kaif Bhai and his team are simply the best in the business.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Arjun Mehta</div>
+            <div class="testi-place">Noida, UP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <h2 class="section-title">Ready to Plan Your Dream Wedding?</h2>
+    <p class="cta-subtext">Let us craft an unforgettable celebration that reflects your love story. Every detail, perfectly planned.</p>
+    <div class="cta-btns">
+      <a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;">Book Appointment</a>
+      <a class="btn-white" onclick="showPage('enquiry')" style="cursor:pointer;">Send Enquiry</a>
+      <a class="whatsapp-btn" href="https://wa.me/919634950165" target="_blank">
+        <i class="fab fa-whatsapp"></i> WhatsApp Us
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">🪔 GANPATI EVENTS PLANNER</div>
+        <div class="footer-logo-sub">Luxury Wedding Experiences</div>
+        <p class="footer-desc">Creating timeless memories through meticulous planning, artistic vision and heartfelt dedication. Your dream wedding is our masterpiece.</p>
+        <div class="social-links">
+          <a class="social-btn" href="https://wa.me/919634950165" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a class="social-btn" href="mailto:Kaifsiddiqui28637@gmaill.com"><i class="fas fa-envelope"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-instagram"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('gallery')">Gallery</a></li>
+          <li><a onclick="showPage('events')">Events</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a onclick="showPage('events')">Haldi Rasam</a></li>
+          <li><a onclick="showPage('events')">Mehendi Rasam</a></li>
+          <li><a onclick="showPage('events')">Sangeet Night</a></li>
+          <li><a onclick="showPage('events')">Catering</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+919634950165">📞 +91 96349 50165</a></li>
+          <li><a href="mailto:Kaifsiddiqui28637@gmaill.com">✉️ Email Us</a></li>
+          <li><a onclick="showPage('enquiry')">📋 Enquiry Form</a></li>
+          <li><a onclick="showPage('booking')">📅 Book Now</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p>
+      <p>Made with <span>❤️</span> for Beautiful Weddings</p>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== GALLERY PAGE ====================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-gallery">
+  <div class="gallery-hero pt-nav">
+    <h1 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem)">Our Gallery</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">Memories Captured in Every Frame</p>
+  </div>
+
+  <section class="section-pad bg-ivory">
+    <div class="gallery-filters">
+      <button class="filter-btn active-filter" onclick="filterGallery('all',this)">All Events</button>
+      <button class="filter-btn" onclick="filterGallery('haldi',this)">🌼 Haldi</button>
+      <button class="filter-btn" onclick="filterGallery('mehendi',this)">🌿 Mehendi</button>
+      <button class="filter-btn" onclick="filterGallery('dance',this)">💃 Dance</button>
+      <button class="filter-btn" onclick="filterGallery('food',this)">🍽️ Food</button>
+      <button class="filter-btn" onclick="filterGallery('decor',this)">🌸 Decor</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-cat="haldi"><div class="gallery-item-inner gi-haldi">🌼<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Haldi Morning</div></div></div>
+      <div class="gallery-item" data-cat="mehendi"><div class="gallery-item-inner gi-mehendi">🌿<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Mehendi Night</div></div></div>
+      <div class="gallery-item" data-cat="dance"><div class="gallery-item-inner gi-dance">💃<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Sangeet Celebrations</div></div></div>
+      <div class="gallery-item" data-cat="food"><div class="gallery-item-inner gi-food">🍽️<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Gourmet Spread</div></div></div>
+      <div class="gallery-item" data-cat="decor"><div class="gallery-item-inner gi-decor">🌸<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Floral Decor</div></div></div>
+      <div class="gallery-item" data-cat="haldi"><div class="gallery-item-inner gi-haldi">🌻<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Haldi Ceremony</div></div></div>
+      <div class="gallery-item" data-cat="mehendi"><div class="gallery-item-inner gi-mehendi">🌺<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Bridal Mehendi</div></div></div>
+      <div class="gallery-item" data-cat="dance"><div class="gallery-item-inner gi-dance">🎵<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Dance Performance</div></div></div>
+      <div class="gallery-item" data-cat="food"><div class="gallery-item-inner gi-food">🎂<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Wedding Cake</div></div></div>
+      <div class="gallery-item" data-cat="decor"><div class="gallery-item-inner gi-decor">💜<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Stage Decor</div></div></div>
+      <div class="gallery-item" data-cat="haldi"><div class="gallery-item-inner gi-haldi">✨<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Golden Moments</div></div></div>
+      <div class="gallery-item" data-cat="dance"><div class="gallery-item-inner gi-dance">🎤<div class="gallery-overlay"><i class="fas fa-expand-alt"></i></div><div class="gallery-label">Live Performance</div></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-bottom" style="border-top:none;padding-top:30px">
+      <p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p>
+      <a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== EVENTS PAGE ======================= -->
+<!-- ============================================================ -->
+<div class="page" id="page-events">
+  <div class="events-hero pt-nav">
+    <h1 class="section-title" style="font-size:clamp(2rem,5vw,3.5rem)">Our Events</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">Every Ceremony, Crafted to Perfection</p>
+  </div>
+  <section class="section-pad bg-ivory">
+    <div class="events-list">
+
+      <div class="event-detail-card">
+        <div class="event-visual ev-haldi"><div style="font-size:4rem">🌼</div><div class="event-visual-title">HALDI RASAM</div></div>
+        <div class="event-detail-body">
+          <h3>Haldi Rasam Ceremony</h3>
+          <p>The Haldi ceremony is one of the most auspicious and joyful pre-wedding rituals. We transform your space into a vibrant garden of marigolds and turmeric fragrance. Our team arranges traditional floral setups, customised haldi platters, matching outfits coordination and professional photographers to capture every golden moment.</p>
+          <div class="event-features">
+            <span class="ev-feat">Floral Setup</span><span class="ev-feat">Traditional Decor</span>
+            <span class="ev-feat">Haldi Platters</span><span class="ev-feat">Photography</span><span class="ev-feat">Music</span>
+          </div>
+          <div class="event-price">Starting ₹25,000 onwards</div>
+          <div style="margin-top:14px"><a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;font-size:0.75rem;padding:11px 24px;">Book This Event</a></div>
+        </div>
+      </div>
+
+      <div class="event-detail-card">
+        <div class="event-visual ev-mehendi"><div style="font-size:4rem">🌿</div><div class="event-visual-title">MEHENDI RASAM</div></div>
+        <div class="event-detail-body">
+          <h3>Mehendi Rasam Ceremony</h3>
+          <p>Our Mehendi ceremonies are an artistic celebration of love and tradition. We bring in acclaimed henna artists who create breathtaking patterns — from intricate bridal designs to fun family patterns. The setup features lush green botanicals, brass lanterns and traditional seating arrangements that create a magical atmosphere.</p>
+          <div class="event-features">
+            <span class="ev-feat">Master Artists</span><span class="ev-feat">Botanical Decor</span>
+            <span class="ev-feat">Traditional Seating</span><span class="ev-feat">Dhol & Music</span><span class="ev-feat">Refreshments</span>
+          </div>
+          <div class="event-price">Starting ₹20,000 onwards</div>
+          <div style="margin-top:14px"><a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;font-size:0.75rem;padding:11px 24px;">Book This Event</a></div>
+        </div>
+      </div>
+
+      <div class="event-detail-card">
+        <div class="event-visual ev-dance"><div style="font-size:4rem">💃</div><div class="event-visual-title">SANGEET NIGHT</div></div>
+        <div class="event-detail-body">
+          <h3>Sangeet & Dance Night</h3>
+          <p>Transform your Sangeet into a spectacular evening with our world-class entertainment planning. Professional choreographers, live bands, Bollywood performers and state-of-the-art lighting systems create an unforgettable night. From family dance rehearsals to surprise performances, we handle everything.</p>
+          <div class="event-features">
+            <span class="ev-feat">Choreographers</span><span class="ev-feat">DJ & Sound</span>
+            <span class="ev-feat">LED Dance Floor</span><span class="ev-feat">Photo Booth</span><span class="ev-feat">Costume Setup</span>
+          </div>
+          <div class="event-price">Starting ₹50,000 onwards</div>
+          <div style="margin-top:14px"><a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;font-size:0.75rem;padding:11px 24px;">Book This Event</a></div>
+        </div>
+      </div>
+
+      <div class="event-detail-card">
+        <div class="event-visual ev-food"><div style="font-size:4rem">🍽️</div><div class="event-visual-title">GOURMET CATERING</div></div>
+        <div class="event-detail-body">
+          <h3>Premium Food & Catering</h3>
+          <p>Our culinary team crafts exceptional dining experiences. From traditional Indian thalis to Continental, Mughlai and fusion menus — we offer customised menus for every taste. Live counters for chaat, kebabs, desserts and beverages ensure your guests leave with full hearts and satisfied palates.</p>
+          <div class="event-features">
+            <span class="ev-feat">Multi-cuisine Menu</span><span class="ev-feat">Live Counters</span>
+            <span class="ev-feat">Dessert Station</span><span class="ev-feat">Beverages</span><span class="ev-feat">Hygienic Staff</span>
+          </div>
+          <div class="event-price">Starting ₹500 per plate onwards</div>
+          <div style="margin-top:14px"><a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;font-size:0.75rem;padding:11px 24px;">Book This Event</a></div>
+        </div>
+      </div>
+
+      <div class="event-detail-card">
+        <div class="event-visual ev-decor"><div style="font-size:4rem">🌸</div><div class="event-visual-title">LUXURY DECOR</div></div>
+        <div class="event-detail-body">
+          <h3>Luxury Floral & Stage Decor</h3>
+          <p>Our design team creates breathtaking atmospheres using premium florals, fabric draping, chandeliers, fairy lights and customised stage installations. From intimate mandap setups to grand hall transformations, we specialise in both traditional and contemporary aesthetics.</p>
+          <div class="event-features">
+            <span class="ev-feat">Mandap Setup</span><span class="ev-feat">Floral Walls</span>
+            <span class="ev-feat">Lighting Design</span><span class="ev-feat">Photo Zones</span><span class="ev-feat">Entrance Decor</span>
+          </div>
+          <div class="event-price">Starting ₹40,000 onwards</div>
+          <div style="margin-top:14px"><a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;font-size:0.75rem;padding:11px 24px;">Book This Event</a></div>
+        </div>
+      </div>
+
+      <div class="event-detail-card">
+        <div class="event-visual ev-baraat"><div style="font-size:4rem">🎊</div><div class="event-visual-title">BARAAT</div></div>
+        <div class="event-detail-body">
+          <h3>Baraat Celebrations</h3>
+          <p>Make a grand entry with our spectacular Baraat arrangements — decorated horses and buggies, dhol parties, fireworks, LED displays and colourful welcome arches. Our team coordinates every element to ensure the groom's arrival is truly royal and memorable.</p>
+          <div class="event-features">
+            <span class="ev-feat">Decorated Horse</span><span class="ev-feat">Dhol Party</span>
+            <span class="ev-feat">Fireworks</span><span class="ev-feat">LED Buggy</span><span class="ev-feat">Welcome Gate</span>
+          </div>
+          <div class="event-price">Starting ₹30,000 onwards</div>
+          <div style="margin-top:14px"><a class="btn-gold" onclick="showPage('booking')" style="cursor:pointer;font-size:0.75rem;padding:11px 24px;">Book This Event</a></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <div class="cta-section">
+    <h2 class="section-title">Plan Your Perfect Event</h2>
+    <p class="cta-subtext">Contact us today for a free consultation and custom quote.</p>
+    <div class="cta-btns">
+      <a class="btn-gold" onclick="showPage('enquiry')" style="cursor:pointer;">Send Enquiry</a>
+      <a class="whatsapp-btn" href="https://wa.me/919634950165" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== ABOUT PAGE ======================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-about">
+  <div class="about-hero pt-nav">
+    <h1 class="section-title">About Us</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.2rem;letter-spacing:2px;font-style:italic;max-width:600px;margin:0 auto">The Story Behind Every Dream Wedding</p>
+  </div>
+  <section class="section-pad bg-ivory">
+    <div class="about-story">
+      <div class="about-visual">🪔</div>
+      <div class="about-text">
+        <h2>Ganpati Events Planner</h2>
+        <p class="highlight">"We don't just plan weddings — we craft timeless stories that echo through generations."</p>
+        <p>Founded with a vision to make every wedding extraordinary, Ganpati Events Planner has been the most trusted name in luxury wedding planning for over 12 years. Based in the heart of Uttar Pradesh, we've curated over 500 dream weddings across India.</p>
+        <p>Our founder Kaif Siddiqui started this journey with a simple belief: every couple deserves a wedding that perfectly reflects their love story. With a team of 50+ dedicated professionals including decorators, chefs, photographers, choreographers and coordinators, we bring that vision to life.</p>
+        <p>From intimate ceremonies to grand celebrations, we handle everything — from the first consultation to the final send-off — with passion, precision and a personal touch that sets us apart.</p>
+        <div style="margin-top:20px">
+          <a class="btn-gold" onclick="showPage('enquiry')" style="cursor:pointer;">Get Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section-pad" style="background:#fff;padding-top:30px">
+    <h2 class="section-title">Our Values</h2>
+    <span class="gold-line"></span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1000px;margin:0 auto">
+      <div style="text-align:center;padding:30px 20px;border:1.5px solid var(--gold-light);border-radius:16px">
+        <div style="font-size:2.5rem;margin-bottom:12px">🎯</div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:0.9rem;letter-spacing:2px;margin-bottom:10px">PERFECTION</h3>
+        <p style="font-size:0.83rem;color:#666;line-height:1.7">Every detail matters. We obsess over the smallest elements to create flawless experiences.</p>
+      </div>
+      <div style="text-align:center;padding:30px 20px;border:1.5px solid var(--gold-light);border-radius:16px">
+        <div style="font-size:2.5rem;margin-bottom:12px">❤️</div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:0.9rem;letter-spacing:2px;margin-bottom:10px">PASSION</h3>
+        <p style="font-size:0.83rem;color:#666;line-height:1.7">We love what we do. That passion reflects in every event we create and every smile we inspire.</p>
+      </div>
+      <div style="text-align:center;padding:30px 20px;border:1.5px solid var(--gold-light);border-radius:16px">
+        <div style="font-size:2.5rem;margin-bottom:12px">🤝</div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:0.9rem;letter-spacing:2px;margin-bottom:10px">TRUST</h3>
+        <p style="font-size:0.83rem;color:#666;line-height:1.7">Your confidence in us is our greatest honour. We deliver on every promise, every time.</p>
+      </div>
+      <div style="text-align:center;padding:30px 20px;border:1.5px solid var(--gold-light);border-radius:16px">
+        <div style="font-size:2.5rem;margin-bottom:12px">🌟</div>
+        <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:0.9rem;letter-spacing:2px;margin-bottom:10px">CREATIVITY</h3>
+        <p style="font-size:0.83rem;color:#666;line-height:1.7">Innovation meets tradition in our designs. Every wedding is a unique masterpiece.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <div class="team-section">
+    <h2 class="section-title" style="color:var(--gold)">Meet Our Team</h2>
+    <span class="gold-line"></span>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar">👑</div><div class="team-name">Kaif Siddiqui</div><div class="team-role">Founder & CEO</div><div class="team-desc">Visionary leader with 12+ years crafting luxury weddings across India.</div></div>
+      <div class="team-card"><div class="team-avatar">🎨</div><div class="team-name">Priya Sharma</div><div class="team-role">Head Decorator</div><div class="team-desc">Award-winning decorator specializing in floral artistry and stage design.</div></div>
+      <div class="team-card"><div class="team-avatar">👨‍🍳</div><div class="team-name">Chef Rajan</div><div class="team-role">Executive Chef</div><div class="team-desc">Culinary maestro with expertise in multi-cuisine wedding feasts.</div></div>
+      <div class="team-card"><div class="team-avatar">📸</div><div class="team-name">Aryan Verma</div><div class="team-role">Photography Head</div><div class="team-desc">Cinematic storyteller capturing your most precious moments beautifully.</div></div>
+    </div>
+  </div>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== CONTACT PAGE ====================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero pt-nav">
+    <h1 class="section-title">Contact Us</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">We Are Here to Make Your Dream Come True</p>
+  </div>
+  <section class="section-pad bg-ivory">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-card-text">
+            <h4>Call / WhatsApp</h4>
+            <p><a href="tel:+919634950165">+91 96349 50165</a><br/>Available Mon–Sun, 9 AM – 9 PM</p>
+            <a class="whatsapp-btn" href="https://wa.me/919634950165?text=Hello!%20I'm%20interested%20in%20your%20wedding%20planning%20services." target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-card-text">
+            <h4>Email Us</h4>
+            <p><a href="mailto:Kaifsiddiqui28637@gmaill.com">Kaifsiddiqui28637@gmaill.com</a><br/>We reply within 24 hours</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-card-text">
+            <h4>Office Address</h4>
+            <p>Ganpati Events Planner<br/>Near Main Market, Sector 5<br/>Lucknow, Uttar Pradesh – 226001</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-map-pin"></i></div>
+          <div class="contact-card-text">
+            <h4>Branch Office</h4>
+            <p>Ganpati Events – Delhi NCR<br/>Plot No. 47, Sector 18, Noida<br/>Uttar Pradesh – 201301</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-card-text">
+            <h4>Working Hours</h4>
+            <p>Monday – Saturday: 9:00 AM – 8:00 PM<br/>Sunday: 10:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Contact Form -->
+      <div>
+        <div class="luxury-form">
+          <h3 style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--maroon);letter-spacing:2px;margin-bottom:6px;text-align:center">QUICK MESSAGE</h3>
+          <p style="text-align:center;font-size:0.8rem;color:#888;margin-bottom:24px;letter-spacing:1px">We'll get back to you within 24 hours</p>
+          <form id="contactForm" onsubmit="submitForm(event,'contactForm','contactSuccess')">
+            <input type="hidden" name="_subject" value="Quick Contact - Ganpati Events"/>
+            <div class="form-row">
+              <div class="form-group"><label>Your Name *</label><input type="text" name="name" placeholder="Full Name" required/></div>
+              <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required/></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input type="email" name="email" placeholder="your@email.com"/></div>
+            <div class="form-group"><label>Message *</label><textarea name="message" placeholder="Tell us about your event..." required></textarea></div>
+            <button type="submit" class="form-submit">Send Message &nbsp;✦</button>
+            <p class="form-note"><i class="fab fa-whatsapp"></i> Or directly WhatsApp us at <a href="https://wa.me/919634950165" target="_blank" style="color:var(--gold-dark)">+91 96349 50165</a></p>
+          </form>
+          <div class="form-success" id="contactSuccess">
+            <i class="fas fa-check-circle"></i>
+            <h3>Message Sent!</h3>
+            <p>Thank you! We will contact you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== ENQUIRY PAGE ====================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-enquiry">
+  <div class="form-hero pt-nav">
+    <h1 class="section-title">Send Enquiry</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">Tell Us About Your Dream Wedding</p>
+  </div>
+  <section class="section-pad bg-ivory">
+    <div class="luxury-form">
+      <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--maroon);letter-spacing:2px;margin-bottom:6px;text-align:center">WEDDING ENQUIRY FORM</h3>
+      <p style="text-align:center;font-size:0.78rem;color:#888;margin-bottom:28px;letter-spacing:1px">Your enquiry will be sent via Email & WhatsApp</p>
+      <form id="enquiryForm" onsubmit="submitEnquiry(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Groom's Full Name *</label><input type="text" name="groom_name" placeholder="Groom Name" required/></div>
+          <div class="form-group"><label>Bride's Full Name *</label><input type="text" name="bride_name" placeholder="Bride Name" required/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Contact Number *</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required/></div>
+          <div class="form-group"><label>Alternate Number</label><input type="tel" name="alt_phone" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Wedding Date *</label><input type="date" name="wedding_date" required/></div>
+          <div class="form-group"><label>Expected Guest Count *</label>
+            <select name="guests" required>
+              <option value="">Select</option>
+              <option>50–100 Guests</option>
+              <option>100–300 Guests</option>
+              <option>300–500 Guests</option>
+              <option>500–1000 Guests</option>
+              <option>1000+ Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Event Type / Services Required *</label>
+          <select name="event_type" required>
+            <option value="">Select Event Type</option>
+            <option>Full Wedding Package</option>
+            <option>Haldi Rasam Only</option>
+            <option>Mehendi Rasam Only</option>
+            <option>Sangeet / Dance Night</option>
+            <option>Baraat Arrangements</option>
+            <option>Catering Only</option>
+            <option>Decor Only</option>
+            <option>Photography & Videography</option>
+            <option>Haldi + Mehendi Combo</option>
+            <option>Sangeet + Decor Combo</option>
+            <option>All Ceremonies Package</option>
+            <option>Custom / Multiple Services</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Venue City *</label><input type="text" name="venue_city" placeholder="e.g., Lucknow, Delhi, Noida" required/></div>
+        <div class="form-group"><label>Full Address / Venue Name</label><input type="text" name="address" placeholder="Venue name or full address"/></div>
+        <div class="form-group"><label>PIN Code</label><input type="text" name="pin" placeholder="Enter PIN Code" maxlength="6"/></div>
+        <div class="form-group"><label>Second Address (If applicable)</label><input type="text" name="address2" placeholder="Second venue or home address"/></div>
+        <div class="form-group"><label>Approximate Budget</label>
+          <select name="budget">
+            <option value="">Select Budget Range</option>
+            <option>₹1 Lakh – ₹3 Lakh</option>
+            <option>₹3 Lakh – ₹7 Lakh</option>
+            <option>₹7 Lakh – ₹15 Lakh</option>
+            <option>₹15 Lakh – ₹30 Lakh</option>
+            <option>₹30 Lakh – ₹50 Lakh</option>
+            <option>₹50 Lakh+</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Preferred Contact Method</label>
+          <select name="contact_pref">
+            <option>WhatsApp</option>
+            <option>Phone Call</option>
+            <option>Email</option>
+            <option>Any</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Additional Details / Special Requests</label>
+          <textarea name="message" placeholder="Tell us anything specific — theme preferences, special requirements, décor ideas, dietary restrictions for catering, etc." style="min-height:130px"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Submit Enquiry &nbsp;✦</button>
+        <p class="form-note">
+          <i class="fab fa-whatsapp" style="color:#25d366"></i> Enquiry will be sent to WhatsApp &amp; Email both<br/>
+          📞 <a href="tel:+919634950165" style="color:var(--gold-dark)">+91 96349 50165</a> &nbsp;|&nbsp;
+          ✉️ <a href="mailto:Kaifsiddiqui28637@gmaill.com" style="color:var(--gold-dark)">Kaifsiddiqui28637@gmaill.com</a>
+        </p>
+      </form>
+      <div class="form-success" id="enquirySuccess">
+        <i class="fas fa-check-circle"></i>
+        <h3>Enquiry Received! 🎊</h3>
+        <p>Thank you! Your enquiry has been sent to our team via Email &amp; WhatsApp. We will contact you within 2–4 hours.</p>
+        <div style="margin-top:16px"><a class="whatsapp-btn" href="https://wa.me/919634950165" target="_blank"><i class="fab fa-whatsapp"></i> Also Message Us Directly</a></div>
+      </div>
+    </div>
+  </section>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== FEEDBACK PAGE ===================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-feedback">
+  <div class="form-hero pt-nav">
+    <h1 class="section-title">Feedback</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">Your Words Mean the World to Us</p>
+  </div>
+  <section class="section-pad bg-ivory">
+    <div class="luxury-form">
+      <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--maroon);letter-spacing:2px;margin-bottom:6px;text-align:center">SHARE YOUR EXPERIENCE</h3>
+      <p style="text-align:center;font-size:0.78rem;color:#888;margin-bottom:20px">Rate your experience with Ganpati Events Planner</p>
+
+      <p style="text-align:center;font-family:'Cinzel',serif;font-size:0.75rem;color:var(--gold-dark);letter-spacing:2px;margin-bottom:8px">OVERALL RATING</p>
+      <div class="rating-stars" id="ratingStars">
+        <button class="star-btn" onclick="setRating(1)" data-val="1">★</button>
+        <button class="star-btn" onclick="setRating(2)" data-val="2">★</button>
+        <button class="star-btn" onclick="setRating(3)" data-val="3">★</button>
+        <button class="star-btn" onclick="setRating(4)" data-val="4">★</button>
+        <button class="star-btn" onclick="setRating(5)" data-val="5">★</button>
+      </div>
+      <div class="rating-label" id="ratingLabel">Click to rate your experience</div>
+
+      <form id="feedbackForm" onsubmit="submitForm(event,'feedbackForm','feedbackSuccess')">
+        <input type="hidden" name="_subject" value="Feedback - Ganpati Events"/>
+        <input type="hidden" name="rating" id="ratingInput" value=""/>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name *</label><input type="text" name="name" placeholder="Full Name" required/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX"/></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" name="email" placeholder="your@email.com"/></div>
+        <div class="form-group"><label>Event Type</label>
+          <select name="event_type">
+            <option>Full Wedding Package</option>
+            <option>Haldi Ceremony</option>
+            <option>Mehendi Ceremony</option>
+            <option>Sangeet Night</option>
+            <option>Catering</option>
+            <option>Decor</option>
+            <option>Photography</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>What Did You Love Most? *</label><textarea name="loved" placeholder="Share what made your experience special..." required></textarea></div>
+        <div class="form-group"><label>Suggestions for Improvement</label><textarea name="suggestions" placeholder="Any areas where we can do better?"></textarea></div>
+        <div class="form-group"><label>Would You Recommend Us?</label>
+          <select name="recommend">
+            <option>Yes, Definitely!</option>
+            <option>Yes, Most Likely</option>
+            <option>Maybe</option>
+            <option>Not Sure</option>
+          </select>
+        </div>
+        <button type="submit" class="form-submit">Submit Feedback &nbsp;✦</button>
+        <p class="form-note">Your feedback helps us create even more magical weddings 💛</p>
+      </form>
+      <div class="form-success" id="feedbackSuccess">
+        <i class="fas fa-heart" style="color:var(--maroon)"></i>
+        <h3>Thank You! 💛</h3>
+        <p>Your feedback means everything to us. We constantly strive to make every wedding more magical than the last!</p>
+      </div>
+    </div>
+  </section>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== BOOKING PAGE ====================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-booking">
+  <div class="form-hero pt-nav">
+    <h1 class="section-title">Book Appointment</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">Schedule Your Personal Consultation</p>
+  </div>
+
+  <!-- Packages -->
+  <section class="section-pad bg-ivory">
+    <h2 class="section-title">Our Packages</h2>
+    <p class="section-sub">~ Choose What Fits Your Dream ~</p>
+    <span class="gold-line"></span>
+    <div class="booking-packages">
+      <div class="pkg-card pkg-silver">
+        <div class="pkg-header"><div class="pkg-emoji">🥈</div><div class="pkg-name">SILVER</div><div class="pkg-tagline">Perfect Beginnings</div></div>
+        <div class="pkg-body">
+          <div class="pkg-price">₹1.5 Lakh <span>/ event</span></div>
+          <ul class="pkg-list">
+            <li>Haldi or Mehendi Setup</li>
+            <li>Basic Floral Decor</li>
+            <li>1 Professional Photographer</li>
+            <li>Catering for 100 guests</li>
+            <li>Event Coordinator</li>
+            <li>Basic Sound System</li>
+          </ul>
+          <div class="pkg-btn"><a class="btn-gold" onclick="showPage('reserve')" style="cursor:pointer;font-size:0.75rem;padding:11px 28px;">Book Silver</a></div>
+        </div>
+      </div>
+      <div class="pkg-card pkg-gold featured">
+        <div class="pkg-header"><div class="pkg-emoji">👑</div><div class="pkg-name">GOLD</div><div class="pkg-tagline">The Grand Affair</div></div>
+        <div class="pkg-body">
+          <div class="pkg-price">₹4 Lakh <span>/ event</span></div>
+          <ul class="pkg-list">
+            <li>All Pre-wedding Ceremonies</li>
+            <li>Luxury Mandap & Stage Decor</li>
+            <li>2 Photographers + Videographer</li>
+            <li>Catering for 300 guests</li>
+            <li>Sangeet Night + DJ</li>
+            <li>Baraat Arrangements</li>
+            <li>Dedicated Event Manager</li>
+          </ul>
+          <div class="pkg-btn"><a class="btn-gold" onclick="showPage('reserve')" style="cursor:pointer;font-size:0.75rem;padding:11px 28px;">Book Gold</a></div>
+        </div>
+      </div>
+      <div class="pkg-card pkg-platinum">
+        <div class="pkg-header"><div class="pkg-emoji">💎</div><div class="pkg-name">PLATINUM</div><div class="pkg-tagline">Absolute Luxury</div></div>
+        <div class="pkg-body">
+          <div class="pkg-price">₹10 Lakh+ <span>/ event</span></div>
+          <ul class="pkg-list">
+            <li>Full Wedding Management</li>
+            <li>International-grade Decor</li>
+            <li>Complete Photography Suite</li>
+            <li>Catering 1000+ guests</li>
+            <li>Celebrity Entertainment</li>
+            <li>Destination Wedding Option</li>
+            <li>24/7 Concierge Service</li>
+          </ul>
+          <div class="pkg-btn"><a class="btn-gold" onclick="showPage('reserve')" style="cursor:pointer;font-size:0.75rem;padding:11px 28px;">Book Platinum</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Appointment Form -->
+    <div class="luxury-form" style="margin-top:20px">
+      <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--maroon);letter-spacing:2px;margin-bottom:6px;text-align:center">BOOK YOUR APPOINTMENT</h3>
+      <p style="text-align:center;font-size:0.78rem;color:#888;margin-bottom:28px">Schedule a free consultation with our wedding experts</p>
+      <form id="bookingForm" onsubmit="submitForm(event,'bookingForm','bookingSuccess')">
+        <input type="hidden" name="_subject" value="Appointment Booking - Ganpati Events"/>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Your Full Name" required/></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required/></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Preferred Date *</label><input type="date" name="pref_date" required/></div>
+          <div class="form-group"><label>Preferred Time *</label>
+            <select name="pref_time" required>
+              <option value="">Select Time</option>
+              <option>10:00 AM – 11:00 AM</option>
+              <option>11:00 AM – 12:00 PM</option>
+              <option>12:00 PM – 1:00 PM</option>
+              <option>2:00 PM – 3:00 PM</option>
+              <option>3:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 5:00 PM</option>
+              <option>6:00 PM – 7:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Package Interested In</label>
+          <select name="package">
+            <option>Silver Package</option>
+            <option>Gold Package</option>
+            <option>Platinum Package</option>
+            <option>Custom Package</option>
+            <option>Not Sure – Need Guidance</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Wedding Date (Approximate)</label><input type="date" name="wedding_date"/></div>
+        <div class="form-group"><label>Any Specific Requirements</label><textarea name="notes" placeholder="Tell us anything specific..."></textarea></div>
+        <button type="submit" class="form-submit">Book Appointment &nbsp;✦</button>
+        <p class="form-note">💛 We'll confirm your appointment within 2 hours via call or WhatsApp.</p>
+      </form>
+      <div class="form-success" id="bookingSuccess">
+        <i class="fas fa-calendar-check"></i>
+        <h3>Appointment Booked! 🎊</h3>
+        <p>Your consultation is booked. Our team will call you within 2 hours to confirm the appointment. We look forward to meeting you!</p>
+      </div>
+    </div>
+  </section>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- ======================== RESERVE PAGE ====================== -->
+<!-- ============================================================ -->
+<div class="page" id="page-reserve">
+  <div class="form-hero pt-nav">
+    <h1 class="section-title">Reserve Your Seat</h1>
+    <div class="ornament"><span>✦</span></div>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--gold-light);font-size:1.1rem;letter-spacing:2px;font-style:italic">Secure Your Place at the Celebration</p>
+  </div>
+  <section class="section-pad bg-ivory">
+    <h2 class="section-title" style="font-size:1.3rem;margin-bottom:8px">Select Seating Category</h2>
+    <p class="section-sub" style="margin-bottom:28px">~ Choose Your Premium Experience ~</p>
+    <div class="seats-visual" id="seatsGrid">
+      <div class="seat-card" onclick="selectSeat(this,'Royal Stage')">
+        <div class="seat-icon">👑</div>
+        <div class="seat-name">Royal Stage</div>
+        <div class="seat-count">8 seats available</div>
+        <div class="seat-price">₹5,000 / seat</div>
+        <span class="seat-status status-avail">Available</span>
+      </div>
+      <div class="seat-card" onclick="selectSeat(this,'Premium Front')">
+        <div class="seat-icon">⭐</div>
+        <div class="seat-name">Premium Front</div>
+        <div class="seat-count">24 seats available</div>
+        <div class="seat-price">₹2,500 / seat</div>
+        <span class="seat-status status-avail">Available</span>
+      </div>
+      <div class="seat-card booked">
+        <div class="seat-icon">🪑</div>
+        <div class="seat-name">Gold Section</div>
+        <div class="seat-count">0 seats left</div>
+        <div class="seat-price">₹1,500 / seat</div>
+        <span class="seat-status status-booked">Fully Booked</span>
+      </div>
+      <div class="seat-card" onclick="selectSeat(this,'Silver Section')">
+        <div class="seat-icon">🎫</div>
+        <div class="seat-name">Silver Section</div>
+        <div class="seat-count">50 seats available</div>
+        <div class="seat-price">₹800 / seat</div>
+        <span class="seat-status status-avail">Available</span>
+      </div>
+      <div class="seat-card" onclick="selectSeat(this,'Family Lounge')">
+        <div class="seat-icon">🛋️</div>
+        <div class="seat-name">Family Lounge</div>
+        <div class="seat-count">12 seats available</div>
+        <div class="seat-price">₹3,000 / seat</div>
+        <span class="seat-status status-avail">Available</span>
+      </div>
+      <div class="seat-card" onclick="selectSeat(this,'General Area')">
+        <div class="seat-icon">🎪</div>
+        <div class="seat-name">General Area</div>
+        <div class="seat-count">200 seats available</div>
+        <div class="seat-price">₹300 / seat</div>
+        <span class="seat-status status-avail">Available</span>
+      </div>
+    </div>
+
+    <div class="luxury-form" style="margin-top:30px">
+      <h3 style="font-family:'Cinzel',serif;font-size:1rem;color:var(--maroon);letter-spacing:2px;margin-bottom:6px;text-align:center">RESERVATION DETAILS</h3>
+      <p style="text-align:center;font-size:0.78rem;color:#888;margin-bottom:28px">Fill in your details to confirm your seat</p>
+      <form id="reserveForm" onsubmit="submitForm(event,'reserveForm','reserveSuccess')">
+        <input type="hidden" name="_subject" value="Seat Reservation - Ganpati Events"/>
+        <input type="hidden" name="seat_category" id="selectedSeatInput" value="Not Selected"/>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input type="text" name="name" placeholder="Your Full Name" required/></div>
+          <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required/></div>
+        </div>
+        <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required/></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Seat Category *</label>
+            <select name="seat_type" id="seatTypeSelect" required>
+              <option value="">Select Category</option>
+              <option>Royal Stage – ₹5,000</option>
+              <option>Premium Front – ₹2,500</option>
+              <option>Silver Section – ₹800</option>
+              <option>Family Lounge – ₹3,000</option>
+              <option>General Area – ₹300</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Number of Seats *</label><input type="number" name="num_seats" placeholder="e.g., 2" min="1" max="20" required/></div>
+        </div>
+        <div class="form-group"><label>Event Date *</label><input type="date" name="event_date" required/></div>
+        <div class="form-group"><label>Special Dietary / Seating Needs</label><textarea name="notes" placeholder="Any accessibility needs, dietary requirements, etc."></textarea></div>
+        <button type="submit" class="form-submit">Reserve My Seat &nbsp;✦</button>
+        <p class="form-note">🔒 Your reservation is secure. Payment to be made at venue.<br/>Confirmation will be sent via WhatsApp &amp; Email.</p>
+      </form>
+      <div class="form-success" id="reserveSuccess">
+        <i class="fas fa-check-circle"></i>
+        <h3>Seat Reserved! 🎊</h3>
+        <p>Your seat has been reserved. A confirmation will be sent to your WhatsApp and email within 1 hour. We look forward to celebrating with you!</p>
+      </div>
+    </div>
+  </section>
+  <footer><div class="footer-bottom" style="border-top:none;padding-top:30px"><p>© 2025 <span>Ganpati Events Planner</span>. All Rights Reserved.</p><a class="btn-gold" onclick="showPage('home')" style="cursor:pointer;font-size:0.72rem;padding:10px 22px;">← Back to Home</a></div></footer>
+</div>
+
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // ---- Loading screen ----
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      document.getElementById('loadingOverlay').classList.add('hidden');
+    }, 2000);
+  });
+
+  // ---- Scroll to top button ----
+  window.addEventListener('scroll', function(){
+    const btn = document.getElementById('scrollTop');
+    if(window.scrollY > 300) btn.classList.add('visible');
+    else btn.classList.remove('visible');
+  });
+
+  // ---- Page navigation ----
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-'+id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active-nav'));
+    const navEl = document.getElementById('nav-'+id);
+    if(navEl) navEl.classList.add('active-nav');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // ---- Mobile menu ----
+  function toggleMenu(){
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  document.addEventListener('click', function(e){
+    const menu = document.getElementById('mobileMenu');
+    const ham = document.getElementById('hamburger');
+    if(!menu.contains(e.target) && !ham.contains(e.target)) menu.classList.remove('open');
+  });
+
+  // ---- AUTO SLIDER ----
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+  let sliderTimer;
+
+  function goToSlide(n){
+    slides[currentSlide].classList.remove('active-slide');
+    dots[currentSlide].classList.remove('active-dot');
+    currentSlide = (n + slides.length) % slides.length;
+    slides[currentSlide].classList.add('active-slide');
+    dots[currentSlide].classList.add('active-dot');
+    // Reset progress bar
+    const prog = document.getElementById('slideProgress');
+    prog.style.animation = 'none';
+    prog.offsetHeight; // reflow
+    prog.style.animation = 'slideProgress 3.5s linear infinite';
+  }
+  function nextSlide(){ goToSlide(currentSlide + 1); resetTimer(); }
+  function prevSlide(){ goToSlide(currentSlide - 1); resetTimer(); }
+  function resetTimer(){
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(() => nextSlide(), 3500);
+  }
+  sliderTimer = setInterval(() => nextSlide(), 3500);
+
+  // ---- Gallery Filter ----
+  function filterGallery(cat, btn){
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active-filter'));
+    btn.classList.add('active-filter');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      if(cat === 'all' || item.dataset.cat === cat){
+        item.style.display = ''; item.style.animation = 'fadeInPage 0.4s ease';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // ---- Rating stars ----
+  let currentRating = 0;
+  const ratingLabels = ['','Poor 😕','Average 😐','Good 🙂','Great 😊','Excellent! 🤩'];
+  function setRating(val){
+    currentRating = val;
+    document.getElementById('ratingInput').value = val + ' Stars';
+    document.getElementById('ratingLabel').textContent = ratingLabels[val];
+    document.querySelectorAll('.star-btn').forEach(b => {
+      b.classList.toggle('lit', parseInt(b.dataset.val) <= val);
+    });
+  }
+
+  // ---- Seat selection ----
+  function selectSeat(el, name){
+    if(el.classList.contains('booked')) return;
+    document.querySelectorAll('.seat-card:not(.booked)').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('selectedSeatInput').value = name;
+    const sel = document.getElementById('seatTypeSelect');
+    for(let opt of sel.options){
+      if(opt.text.startsWith(name)) { sel.value = opt.value; break; }
+    }
+    showToast('✦ ' + name + ' selected!');
+  }
+
+  // ---- Form submissions ----
+  function submitForm(e, formId, successId){
+    e.preventDefault();
+    const form = document.getElementById(formId);
+    const data = new FormData(form);
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+
+    fetch('https://formspree.io/f/mvzvpeyb', {
+      method: 'POST', body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(r => {
+      if(r.ok){
+        form.style.display = 'none';
+        document.getElementById(successId).style.display = 'block';
+        showToast('✦ Form submitted successfully!');
+      } else {
+        btn.textContent = 'Try Again'; btn.disabled = false;
+        showToast('⚠️ Error! Please try again.'); }
+    }).catch(() => {
+      btn.textContent = 'Try Again'; btn.disabled = false;
+      showToast('⚠️ Network error. Try WhatsApp instead.');
+    });
+  }
+
+  function submitEnquiry(e){
+    e.preventDefault();
+    const form = document.getElementById('enquiryForm');
+    const data = new FormData(form);
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+
+    // Build WhatsApp message
+    const name = data.get('groom_name') + ' & ' + data.get('bride_name');
+    const phone = data.get('phone');
+    const date = data.get('wedding_date');
+    const event = data.get('event_type');
+    const guests = data.get('guests');
+    const city = data.get('venue_city');
+    const budget = data.get('budget');
+    const msg = encodeURIComponent(
+      `🌸 *NEW WEDDING ENQUIRY* 🌸\n\n` +
+      `👰 *Couple:* ${name}\n` +
+      `📞 *Phone:* ${phone}\n` +
+      `📅 *Wedding Date:* ${date}\n` +
+      `🎊 *Event Type:* ${event}\n` +
+      `👥 *Guests:* ${guests}\n` +
+      `📍 *City:* ${city}\n` +
+      `💰 *Budget:* ${budget}\n\n` +
+      `*Sent from Ganpati Events Website*`
+    );
+
+    // Send to Formspree (email)
+    fetch('https://formspree.io/f/mvzvpeyb', {
+      method: 'POST', body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(r => {
+      form.style.display = 'none';
+      document.getElementById('enquirySuccess').style.display = 'block';
+      showToast('✦ Enquiry sent! We will contact you soon.');
+      // Open WhatsApp with pre-filled message
+      setTimeout(() => {
+        window.open('https://wa.me/919634950165?text=' + msg, '_blank');
+      }, 1500);
+    }).catch(() => {
+      btn.textContent = 'Try Again'; btn.disabled = false;
+      // Fallback: open WhatsApp anyway
+      window.open('https://wa.me/919634950165?text=' + msg, '_blank');
+    });
+  }
+
+  // ---- Toast ----
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+</script>
+</body>
+</html>
